@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VaultElf — Box evidence vault agent</title>
+<style>body{font-family:system-ui,sans-serif;background:#14102e;color:#fff;margin:0;padding:24px}main{max-width:760px;margin:auto}h1{font-size:44px}.card{background:#fff;color:#14102e;border-radius:20px;padding:20px;margin:16px 0}textarea{width:100%;min-height:150px;border-radius:12px;padding:12px;box-sizing:border-box;-webkit-user-select:none;user-select:none}button{background:#0a7a42;color:#fff;border:0;border-radius:14px;padding:16px 22px;font-weight:800;width:100%;margin-top:12px}pre{white-space:pre-wrap;background:#f3f0ff;padding:14px;border-radius:12px;overflow:auto}.badge{display:inline-block;background:#ffd23f;color:#14102e;border-radius:999px;padding:4px 12px;font-weight:800}</style></head>
+<body><main><p class="badge">Fly.io Hack-mas · Box + Pinecone + MCP</p><h1>🧝 VaultElf</h1>
+<p>Drop a document. VaultElf classifies it, files it into the right <strong>Box</strong> folder, remembers it in <strong>Pinecone</strong>, and refuses to file duplicates twice. Ask it later: “where is my warranty?”</p>
+<div class="card"><label for="doc"><strong>Paste document</strong> (synthetic/demo data only, paste/type only)</label>
+<textarea id="doc" maxlength="8000">Receipt
+Coffee shop
+Total Rp45.000
+2026-12-26
+Paid cash</textarea>
+<button id="file">File into Box vault</button>
+<button id="search" style="background:#14102e">Search vault: warranty</button>
+<pre id="out">Elf is idle.</pre></div>
+<div class="card"><strong>MCP:</strong> POST /mcp · tools vaultelf_file, vaultelf_classify, vaultelf_search</div>
+</main><script>
+const doc=document.querySelector('#doc'),out=document.querySelector('#out');
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(e=>doc.addEventListener(e,ev=>ev.preventDefault()));
+document.querySelector('#file').onclick=async()=>{out.textContent='Filing…';const r=await fetch('/api/file',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:doc.value})});out.textContent=JSON.stringify(await r.json(),null,2);};
+document.querySelector('#search').onclick=async()=>{const r=await fetch('/api/search',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'warranty'})});out.textContent=JSON.stringify(await r.json(),null,2);};
+</script></body></html>

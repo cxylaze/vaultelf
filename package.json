@@ -1,0 +1,1 @@
+{"description":"VaultElf: a Fly.io Hack-mas personal agent that files evidence into Box and remembers it in Pinecone.","engines":{"node":">=20"},"name":"vaultelf","private":true,"scripts":{"start":"node server.js","test":"node --test"},"type":"module","version":"0.1.0"}
