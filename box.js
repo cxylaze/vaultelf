@@ -48,7 +48,7 @@ export function createBoxVault(options={}){
     form.append('file',new Blob([text],{type:'text/plain'}),filename);
     const b=await discover();
     const uploadBase=b.replace(/api\.box\.com/,'upload.box.com');
-    const r=await fetchImpl(`${uploadBase}/2.0/files/content`,{method:'POST',body:form,signal:AbortSignal.timeout(30000)});
+    const r=await fetchImpl(`${uploadBase}/upload/files/content`,{method:'POST',body:form,signal:AbortSignal.timeout(30000)});
     const body=await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(`box_upload_${r.status}`);
     const entry=(body.entries||[])[0]||{};
